@@ -1,0 +1,499 @@
+
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={Every Higher Dirichlet Eigenvalue Locally Minimized on a Smooth Bounded Fixed-Volume Shape in 2D and Up Equals the Preceding One},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,d}
+\newcommand{\tr}{\operatorname{tr}}
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\title[Higher Dirichlet eigenvalues at local volume minimizers]{Every Higher Dirichlet Eigenvalue Locally Minimized on a Smooth Bounded Fixed-Volume Shape in 2D and Up Equals the Preceding One}
+\author{Dave Goel}
+\subjclass[2020]{Primary 35P15; Secondary 49Q10, 35J05, 35R35}
+\keywords{Dirichlet Laplacian, eigenvalue multiplicity, shape optimization, volume minimizers, second variation, Robin form, conformal vector fields, free boundary regularity}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25679836}{December 27, 2026, 08:35 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/GZPPQ.QSLHQ}{mathpreprints.org/GZPPQ.QSLHQ}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+In every dimension $d\ge2$, any smooth bounded nonempty open set locally minimizing its $j$th Dirichlet eigenvalue at fixed volume, $j\ge2$, satisfies $\lambda_j=\lambda_{j-1}$. The set need not be convex or connected. If $\lambda_{j-1}<\lambda_j$, the first variation forces $\lambda_j$ to be simple, and stability then gives a Robin inequality for every real $H^1$ solution of the Helmholtz equation at that energy. We test this inequality on the spatial derivatives of a preceding eigenfunction after a correction by dilation and a Dirichlet resolvent. In the plane we combine a directional refinement of the spectral sum rule with a second test using quadratic conformal vector fields. For $j\ge2$ the same conclusion holds without boundary regularity if the minimizer is convex and competes globally against all bounded nonempty open sets whose sections perpendicular to some direction are convex or empty at almost every height. The direction may vary with the competitor. Our results do not cover unrestricted nonsmooth minimizers or minimization among convex competitors alone.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/GZPPQ.QSLHQ}{mathpreprints.org/GZPPQ.QSLHQ} and \href{https://github.com/david44hello/paper_dirichlet_eigenvalue_multiplicity_minimizers/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-27, 08:35 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25679836}{doi:10.5281/zenodo.25679836} (latest \href{https://doi.org/10.5281/zenodo.25679835}{25679835}) \textperiodcentered{} \href{https://github.com/david44hello/paper_dirichlet_eigenvalue_multiplicity_minimizers/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean source link (when available): \url{https://github.com/david44hello/paper_dirichlet_eigenvalue_multiplicity_minimizers/tree/main/lean}}
+\setcounter{footnote}{2}
+
+\section{Introduction}
+
+For a bounded nonempty open set $O\subset\R^d$, let $0<\lambda_1(O)\le\lambda_2(O)\le\cdots$ denote the eigenvalues of the positive Dirichlet Laplacian $-\Delta$ on $O$, counted with multiplicity, and let $|O|$ denote its $d$-dimensional Lebesgue volume. Write
+\[
+                      J_j(O)=|O|^{2/d}\lambda_j(O).
+\]
+By local minimality we require only that $J_j(O_t)\ge J_j(O)$ for sufficiently small $|t|$ along each smooth family of ambient diffeomorphisms starting at the identity, with $O_t$ the image of $O$. This is equivalent to testing $\lambda_j$ along the volume-preserving families, by scaling. Volume preservation here concerns the total volume of the image. Smooth means $C^\infty$ (for $O$, a $C^\infty$ boundary).
+
+\begin{theorem}\label{thm:main}
+Let $d\ge2$ and $j\ge2$. Let $O\subset\R^d$ be a smooth bounded nonempty open set locally minimizing $J_j$. Then
+\[
+                  \lambda_j(O)=\lambda_{j-1}(O).
+\]
+\end{theorem}
+
+The equality is with the preceding rank, even if higher ranks are also tied. There is no convexity constraint on the candidate or on the competitors in Theorem~\ref{thm:main}.
+
+We also consider global minimization over a restricted class of open sets. Call an open set a stack if in some direction almost every perpendicular hyperplane cuts it in a convex or empty section. The direction may depend on the set.
+\begin{theorem}\label{thm:stack}
+Let $d\ge2$ and $j\ge2$. Let $O\subset\R^d$ be a bounded nonempty open convex set minimizing $J_j$ among all bounded nonempty open stacks. Then $\lambda_j(O)=\lambda_{j-1}(O)$. No smoothness of the minimizing set is assumed.
+\end{theorem}
+
+Neither statement assumes existence of a minimizer having the indicated properties. In particular Theorem~\ref{thm:stack} does not assume that minimizers among stacks are usually convex. For a fixed common direction the infimum is independent of that direction by rotation, and any convex candidate is admissible for every direction.
+
+Bucur and Giacomini \cite[\S5, p.~27]{BG} record the conjecture that a higher Dirichlet eigenvalue at a volume minimizer agrees with the preceding one. El Soufi and Ilias \cite[Theorem 3.1]{EI} give the relevant first-order reduction in the smooth case. At such a smooth local minimizer a gap below the minimizing rank forces simplicity and constant absolute normal derivative. We include the short argument needed here. Our results do not cover unrestricted nonsmooth minimizers or minimization among convex competitors alone.
+
+The key distinction is between stationarity and stability. At a simple stationary eigenvalue the outward derivative of a normalized real eigenfunction has constant absolute value. Nonnegativity of the second variation imposes an additional inequality on \emph{all} $H^1$ solutions at that energy. Compare the first-eigenvalue second variation of Cavalcante and Nunes \cite[Proposition 3.2]{CN} (see also \cite[Remark 3.4]{CN} for historical Euclidean credits). For higher eigenvalues it is important to account for the lower spectral space. Also, constant normal derivative alone can occur for sign-changing modes, as illustrated even on balls by higher radial modes and on strictly convex nonspherical examples in the recent preprint of Colbrook and Stepaniants \cite[Theorem 1.2]{CS}. We prove the stability condition by expanding trials on a moving domain. The proof of Theorem~\ref{thm:main} then separates into a spectral argument in dimensions at least three and its refinement by conformal vector fields in the plane. For Theorem~\ref{thm:stack} we obtain regularity from first variations in different directions and justify the second variation by approximation away from vanishing curvature.
+
+\section{First variations and stability at a gap}\label{sec:variation}
+
+Scale $O$ so that $\lambda_j=1$, put $V=|O|$ and $c=2/(dV)$. Assume for contradiction that $\lambda_{j-1}<1$. Use real eigenfunctions throughout, and write $E$ for the eigenspace at one. The gap below means that a \emph{single} improved direction of $E$ in addition to the $j-1$ lower directions suffices for a contradiction.
+
+\begin{lemma}\label{lem:weak}
+Under the hypotheses of either Theorem~\ref{thm:main} or Theorem~\ref{thm:stack} and the standing gap $\lambda_{j-1}<\lambda_j=1$, every $u\in E$ of $L^2$ norm one satisfies
+\begin{equation}\label{eq:stress}
+ \int_O\left[(|\nabla u|^2-u^2+c)\operatorname{div}Y
+                 -2\nabla u\cdot DY\,\nabla u\right]=0
+\end{equation}
+for every smooth ambient field $Y$. In particular,
+\begin{equation}\label{eq:isotropy}
+                 \int_O|\partial_e u|^2=1/d
+                          \quad\text{for every unit vector }e .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use $O_t=(\mathrm{id}+tY)O$ whenever the changes are admissible for both signs of $t$. We can always cut the field off outside a fixed neighborhood of the closure. Transport trials by composition with the inverse map and multiply the stiffness by $(|O_t|/V)^{2/d}$. After subtracting the mass form, the coefficient of $t$ at $u$ is the left side of \eqref{eq:stress}, by expansion of the Jacobian and the inverse derivative. The expansion on the span of $u$ and the lower modes has uniform $O(t^2)$ error on its unit sphere. The lower block is strictly negative at zero, and the mixed terms are $O(t)$. If the displayed coefficient were nonzero the full form on this $j$-dimensional space would be strictly negative for one sign of small $t$, by completing the square. This contradicts minimality of $J_j$.
+
+For the local hypothesis all fields are allowed. For the convex candidate among stacks, take any unit $e$ and fields $Y(x)=b\,h(e\cdot x)$ with $b\in\R^d$ constant and $h$ smooth. The map translates whole sections normal to $e$ while reparametrizing the height by a strictly increasing function for small $|t|$. The candidate is admissible in every such direction by convexity. Thus \eqref{eq:stress} holds for each field of this type. The expression is linear in $Y$, and these fields include all sine and cosine waves with constant vector coefficients. Fourier inversion for smooth compactly supported fields gives \eqref{eq:stress} in full. Taking $Y(x)=(e\cdot x)e$ gives \eqref{eq:isotropy}.
+\end{proof}
+
+For now suppose the boundary is smooth. Write $N$ for its outward unit normal and $H=\operatorname{div}_{\partial O}N$ for the sum of the principal curvatures, positive on a sphere. Integration of the divergence of
+\[
+              (|\nabla u|^2-u^2+c)Y-2(Y\cdot\nabla u)\nabla u
+\]
+in \eqref{eq:stress} gives
+\begin{equation}\label{eq:pressure}
+                      a^2=c,\qquad a=\partial_Nu ,
+\end{equation}
+pointwise by arbitrary normal tests. Hence $\dim E=1$: the lower gap forces \eqref{eq:pressure} for every normalized $u\in E$, whereas if $\dim E\ge2$ some unit combination would have zero normal derivative at a fixed boundary point. The function $a$ is constant on each boundary component, with possibly different signs. The argument also shows that $O$ is connected, since otherwise a simple eigenfunction is supported in only one component.
+
+Define the symmetric Robin form by polarization of
+\[
+                R(w)=\int_O(|\nabla w|^2-w^2)+\int_{\partial O}Hw^2\,dS .
+\]
+Here and below all boundary integrals use surface measure.
+\begin{proposition}\label{prop:stability}
+Under the hypotheses of Theorem~\ref{thm:main} with $\lambda_{j-1}<\lambda_j=1$, we have
+\begin{equation}\label{eq:stable}
+                R(w)\ge0 \qquad
+             (\text{real } w\in H^1(O),\ -\Delta w=w\ \text{in }O).
+\end{equation}
+Under the same scaling and gap this holds for Theorem~\ref{thm:stack} once the boundary is known to be real analytic.
+\end{proposition}
+\begin{proof}
+Let $f$ be a smooth real normal speed with $\int_{\partial O} f=0$. In the stack problem initially restrict its support to a compact subset of the region of positive definite second fundamental form. The normal graphs $x\mapsto x+t f(x)N(x)$ bound admissible sets $O_t$ for small $|t|$. In the smooth problem use a diffeomorphism supported in a collar. For the analytic convex candidate the sets remain convex. Indeed an analytic bounded convex boundary contains no straight segment, as a maximal one extends past its endpoints by analytic continuation of a defining function. If some tangent plane failed to support along a sequence tending to zero, the limiting pair of boundary points would coincide by strict convexity. Near the common limit either curvature is uniformly positive or the surface is unchanged in a neighborhood, both impossible.
+
+Write $Q_G(w)=\int_G(|\nabla w|^2-w^2)$. Choose a solution $w$ of $-\Delta w=w$ in $O$ with trace $-fa$. This is possible by the compatibility condition $\int_{\partial O}(-fa)a=0$. In detail, lift the trace to $H^1(O)$ and correct by a zero-trace function in the orthogonal complement of $E$, using the gap on that complement. The lift pairs to zero with $u$ under $Q_O$ by Green's formula. This gives a solution perpendicular to $E$ after adding a multiple of $u$, depending continuously in $H^1$ on the data in $H^{1/2}$. All choices give the same $R(w)$ since a solution pairs to zero with every Dirichlet input. Smooth data give smooth solutions up to the boundary.
+
+Take a smooth $v$ with boundary data
+\[
+                    v=-f\partial_N w+H f^2 a/2 .
+\]
+Extend $u,w,v$ smoothly through the collar. Since $\partial_{NN}u=-Ha$ on the boundary, the trace of $u+tw+t^2v$ on the new graph is $O(t^3)$ in $C^1$. Subtract the trace extended constantly along the normal fibers with a fixed collar cutoff. The change costs $O(t^3)$ in $H^1$ and gives a Dirichlet trial $u_t$.
+
+In signed distance $s$ along $N$ the volume factor is $1+sH+O(s^2)$. Consequently
+\[
+ \begin{aligned}
+ |O_t|&=V+\tfrac12t^2\int_{\partial O}Hf^2+O(t^3),\\
+ Q_{O_t}(u_t)
+   &=-t\int_{\partial O} f a^2
+     + t^2\left(Q_O(w)+\tfrac12\int_{\partial O}H f^2a^2\right)+O(t^3).
+ \end{aligned}
+\]
+For the second line the old domain contributes $2t\int_{\partial O}aw$ and $t^2(Q_O(w)+2\int_{\partial O}av)$. The signed shell contributes $t\int_{\partial O}f a^2$ and
+$t^2\int_{\partial O}(2fa\partial_N w-H f^2a^2/2)$, using the zero trace of $u$ and its second normal derivative. This gives the stated cancellation.
+
+The linear term vanishes and volume normalization adds $\tfrac12 c\int_{\partial O} H f^2$ to the quadratic coefficient. The resulting coefficient is $R(w)$. Adjoin a fixed strictly negative space of $j-1$ compact smooth trials in $O$ by approximating the lower modes in $H^1_0(O)$. They remain interior. Their mixed entries with $u_t$ after normalization are $O(t^2)$ since $u,w$ both solve Helmholtz on their support. Completing the square against the fixed lower gap costs $O(t^4)$. Thus $R(w)<0$ would give $j$ strictly negative directions after volume restoration for small nonzero $t$, contradicting minimality.
+
+In the analytic convex case the permitted speeds are dense among mean-zero $H^{1/2}$ speeds. Here are details of the borderline capacity assertion. Gaussian curvature is analytic and positive somewhere by contact with a containing ball. The boundary is connected. Its curvature zero set is covered by countably many compact pieces of smooth hypersurface charts in the boundary. Indeed at any zero some derivative of curvature vanishes with nonzero gradient, by taking a nonzero derivative of least order and removing one differentiation. Use countable compact exhaustions of the regular level charts.
+
+Each compact piece admits smooth nonnegative cutoffs equal to one near it with arbitrarily small $H^{1/2}$ norm. Flatten the hypersurface in a chart, use the coordinate transverse to it and one extra extension coordinate as a plane, and cut off radially there. Take one through radius $\epsilon^2$, zero beyond $\epsilon$ and interpolate linearly in log radius with smoothed transitions. The squared gradient integral in the plane is $O(1/|\log\epsilon|)$. Multiply by a fixed chart cutoff and take the trace from $H^1$ to $H^{1/2}$. Choose the norms summable with arbitrarily small sum. Finitely many plateau neighborhoods cover the compact zero set. Compose the sum of their cutoffs with a smooth Lipschitz saturation zero at zero and one for arguments at least one. The norm stays small by the difference quotient formula. Multiplication of smooth speeds by the complement, followed by a mean correction using one fixed bump in the positive region, proves density.
+
+Finally for any solution in \eqref{eq:stable} the trace gives $f=-w/a\in H^{1/2}(\partial O)$ of mean zero by \eqref{eq:pressure} and Green's formula. Approximation and the continuous solution construction above prove \eqref{eq:stable}.
+\end{proof}
+
+\section{Testing with a preceding eigenfunction}\label{sec:spectral}
+
+Suppose $d\ge2$ and the domain is smooth with the simple eigenvalue $\lambda_j=1$, \eqref{eq:isotropy}, \eqref{eq:pressure} and \eqref{eq:stable}. We combine two types of Helmholtz identities. The dilation derivative corrects the incompatibility at $\lambda_j=1$. Multiplication by coordinates at the preceding eigenvalue then controls the cost of solving for all other components.
+
+\subsection{The dilation correction}
+
+Write $R(\cdot,\cdot)$ for the polarized form and let
+\[
+                         D=x\cdot\nabla u-u.
+\]
+Then $(-\Delta-1)D=2u$ and $\partial_N D+H D=0$. Indeed the mixed normal-tangential Hessian of $u$ vanishes by constancy of the normal derivative on each component, and $\partial_{NN}u=-H a$. Thus for all $z\in H^1(O)$,
+\begin{equation}\label{eq:spec3}
+                   R(D,z)=2\langle u,z\rangle,\qquad
+                   R(D,D)=-(d+2) .
+\end{equation}
+The latter uses $\int u\,x\cdot\nabla u=-d/2$.
+
+Use a real orthonormal Dirichlet eigenbasis $\phi_l$ at energies $\lambda_l$, with $\phi_j=u$. Let $\phi=\phi_{j-1}$ and put
+\[
+           \lambda=\lambda_{j-1}=1-p,\qquad 0<p<1,\qquad
+           b_{li}=\langle\phi_l,\partial_i\phi\rangle,\qquad
+           A_l=\sum_{i=1}^d b_{li}^2.
+\]
+In particular $A_j\le1/d$ by integration by parts and \eqref{eq:isotropy}, taking the supremum over unit directions. Define
+\[
+                 z_i=\partial_i\phi+\tfrac p2 b_{ji} D .
+\]
+Since $(-\Delta-1)\partial_i\phi=-p\partial_i\phi$ and each $\phi_l$ is Dirichlet,
+\begin{equation}\label{eq:spec4}
+              R(z_i,\phi_j)=0,\qquad
+              R(z_i,\phi_l)=-p b_{li}\quad(l\ne j).
+\end{equation}
+Also
+\[
+             \sum_i R(\partial_i\phi)=-p\lambda .
+\]
+Indeed the boundary term after integrating by parts sums to $\partial_N\phi\,(\partial_{NN}\phi+H\partial_N\phi)=0$ by the equation at the boundary. Equations \eqref{eq:spec3} therefore give
+\begin{equation}\label{eq:spec5}
+           \sum_i R(z_i)=-p\lambda+
+                           \left(2p-\tfrac{d+2}4p^2\right) A_j.
+\end{equation}
+
+\subsection{Removing the Dirichlet components}
+
+Set
+\[
+                   w_i=z_i+\sum_{l\ne j}
+                                \frac{p b_{li}}{\lambda_l-1}\phi_l .
+\]
+The added terms converge in $H^1_0(O)$ by the spectral gap off the simple eigenvalue $\lambda_j=1$ and square summability. By \eqref{eq:spec4}, $R(w_i,\cdot)$ vanishes on $H^1_0(O)$, so $w_i$ solves Helmholtz. From \eqref{eq:stable} and \eqref{eq:spec5},
+\begin{equation}\label{eq:spec6}
+  0\le\sum_i R(w_i)
+     =-p\lambda+\left(2p-\tfrac{d+2}4p^2\right) A_j
+                    -p^2\sum_{l\ne j}\frac{A_l}{\lambda_l-1}.
+\end{equation}
+This signed correction includes both the lower and the upper modes.
+
+We recall the elementary sum rule
+\[
+           A_l=0\ \text{if }\lambda_l=\lambda,\qquad
+           \sum_{\lambda_l\ne\lambda}\frac{A_l}{\lambda_l-\lambda}
+                                                          =\frac d4 .
+\]
+Indeed $(-\Delta-\lambda)(x_i\phi)=-2\partial_i\phi$ with Dirichlet data. Test against $\phi_l$, and expand the form on $x_i\phi$, whose value at energy $\lambda$ is $-2\int x_i\phi\,\partial_i\phi=1$. Sum over $i$.
+
+There is no Dirichlet eigenvalue in $(\lambda,1)$. For every $l\ne j$ with $\lambda_l\ne\lambda$,
+\[
+     \frac1{\lambda_l-1}-\frac1{\lambda_l-\lambda}
+                    =\frac p{(\lambda_l-1)(\lambda_l-\lambda)}>0 .
+\]
+Consequently the last sum in \eqref{eq:spec6} is at least $d/4-A_j/p$. Divide \eqref{eq:spec6} by $p$ to obtain
+\begin{equation}\label{eq:spec7}
+                0\le -\lambda-\frac{dp}4+
+                               \left(3-\frac{d+2}4p\right) A_j .
+\end{equation}
+For $d\ge3$ the coefficient of $A_j$ would have to be positive. But in these dimensions
+\[
+        d\left(\lambda+\tfrac{dp}4\right)
+                       -\left(3-\tfrac{d+2}4p\right)
+               =d-3+\frac{(d-1)(d-2)}4p>0 .
+\]
+This contradicts $A_j\le1/d$, including in dimension three.
+
+
+\subsection{The directional remainder in the plane}\label{sec:remainder}
+Suppose $d=2$ and retain the notation and assumptions leading to
+\eqref{eq:spec6}. Write $A=A_j$. Rotate the coordinates so that
+$b_{j1}^2=A$, $b_{j2}=0$. Inequality \eqref{eq:spec7} gives
+\[
+                 \frac14<\frac{1-p/2}{3-p}\le A\le\frac12.
+\]
+We sharpen the lower bound to
+\begin{equation}\label{eq:astar}
+                         A>A_*=\frac{3-\sqrt5}{2}.
+\end{equation}
+
+In the following primed sums omit $l=j$ and the whole eigenspace
+at $\lambda$. Define
+\[
+ D_i=\sum_l'\frac{\lambda_l-1}{\lambda_l-\lambda} b_{li}^2,\qquad
+ E_i=\sum_l'\frac{p^2 b_{li}^2}{(\lambda_l-1)(\lambda_l-\lambda)} .
+\]
+The summands are nonnegative. The coordinate sum rule gives
+\[
+ \sum_l'\frac{p b_{li}^2}{\lambda_l-\lambda}=\frac p4-b_{ji}^2,
+ \qquad D_i=\|\partial_i\phi\|_2^2-\frac p4.
+\]
+By Cauchy--Schwarz and the triangle inequality,
+$\sqrt{D_i E_i}\ge \sum_l' p b_{li}^2/|\lambda_l-\lambda|
+\ge \bigl|\sum_l' p b_{li}^2/(\lambda_l-\lambda)\bigr|
+= |p/4-b_{ji}^2|$.
+The two absolute values add to $A$, since $A>1/4$ and $p<1$.
+Adding the two estimates and using Cauchy--Schwarz again yields
+\[
+            1-3p/2=D_1+D_2>0,\qquad E_1+E_2\ge\frac{A^2}{1-3p/2}.
+\]
+But $E_1+E_2$ is exactly the term discarded when passing from
+\eqref{eq:spec6} divided by $p$ to \eqref{eq:spec7}. Hence
+\[
+       0\le f(p,A)=-1+p/2+(3-p)A-\frac{A^2}{1-3p/2}.
+\]
+If $1/3\le p<2/3$ and $1/4\le A\le1/2$ then
+$\partial_p f\le1/4-6(1/4)^2<0$. At $p=1/3$ the function increases
+in $A$ through $1/2$, with value zero there. Thus $p\le1/3$.
+For $0\le p\le1/3$ the derivative in $A$ is at least $3-1/3-2>0$
+on this range. Now $f(0,A_*)=0$ and
+$\partial_p f(p,A_*)\le1/2-A_*-(3/2)A_*^2<0$.
+This proves \eqref{eq:astar}.
+
+\section{The planar contradiction by conformal variations}\label{cf:section}
+
+Work in dimension two with the simple eigenvalue $\lambda_j=1$,
+the real unit eigenfunction $u$, the stress identity \eqref{eq:stress},
+the boundary condition \eqref{eq:pressure} and the Robin inequality
+\eqref{eq:stable}. We use the preceding mode $\phi=\phi_{j-1}$,
+$p=1-\lambda_{j-1}$ and the bound \eqref{eq:astar}
+\[
+        A=A_j=|\langle\phi,\nabla u\rangle|^2>
+                        A_*=\frac{3-\sqrt5}{2}.
+\]
+Rotate the coordinates so this pairing is in direction one. Translate
+the origin to the area centroid of $O$. Put
+\[
+ M_2=\frac1V\int_O |x|^2,\qquad U_2=\int_O |x|^2u^2,\qquad
+ c_{li}=\langle\phi_l,\partial_i u\rangle,\qquad
+ C_l=c_{l1}^2+c_{l2}^2 .
+\]
+Thus $c_{j-1,1}^2=A$ by integration by parts, $c_{ji}=0$,
+$\sum_l c_{li}^2=1/2$ by \eqref{eq:isotropy}, and $\sum_l C_l=1$.
+
+\subsection{Two moment identities}
+
+For $i=1,2$ consider the quadratic conformal fields
+\[
+             Y_i(x)=x_i x-\tfrac12 |x|^2 e_i .
+\]
+They satisfy $\Delta Y_i=0$, $DY_i+DY_i^t=2x_i I$ and
+$\operatorname{div}Y_i=2x_i$. Substitution into \eqref{eq:stress}
+therefore gives $\int_O x_i u^2=0$ for each $i$.
+
+Since $(-\Delta-1)(x_i u)=-2\partial_i u$ with zero boundary values,
+we have
+\[
+ \langle\phi_l,x_i u\rangle=-\frac{2c_{li}}{\lambda_l-1}\quad(l\ne j).
+\]
+Parseval's identity and the coordinate sum rule of Section~\ref{sec:spectral}
+applied to $u$ give the directional and summed identities
+\begin{equation}\label{cf:moments}
+ \begin{aligned}
+ \int_O x_i^2 u^2 &=4\sum_{l\ne j}\frac{c_{li}^2}{(\lambda_l-1)^2},
+ &\qquad \sum_{l\ne j}\frac{c_{li}^2}{\lambda_l-1}&=\frac14,\\
+ U_2 &=4\sum_{l\ne j}\frac{C_l}{(\lambda_l-1)^2},
+ &\qquad \sum_{l\ne j}\frac{C_l}{\lambda_l-1}&=\frac12 .
+ \end{aligned}
+\end{equation}
+Testing the equation with $|x|^2u$ yields
+$\int_O |x|^2|\nabla u|^2=U_2+2$. Next use $Y(x)=|x|^2x$ in
+\eqref{eq:stress}. Its divergence is $4|x|^2$, so
+\[
+ 4(2+M_2)-2(U_2+2)-4\int_O(x\cdot\nabla u)^2=0 .
+\]
+Bounding the last integral by $U_2+2$ gives
+\begin{equation}\label{cf:area}
+                         M_2-U_2\le 1+U_2/2 .
+\end{equation}
+
+\subsection{A cubic moment from stability}
+
+Put $g_i=Y_i\cdot\nabla u$. The field identities above give
+\[
+ \begin{aligned}
+    (-\Delta-1)g_i&=2x_i u &&\text{in }O,\\
+    g_i&=a Y_i\cdot N,\qquad \partial_N g_i+H g_i=a x_i
+                                &&\text{on }\partial O .
+ \end{aligned}
+\]
+Indeed $N\cdot DY_i N=x_i$, and $D^2u\,N=-HaN$ since $a$ is
+constant on each boundary component. Integrating by parts and using
+$a^2=c$ gives
+\[
+ R(g_i)=\int_O x_i Y_i\cdot\nabla(u^2)
+      +c\int_{\partial O}x_i Y_i\cdot N
+      =\int_O(c-u^2)\operatorname{div}(x_i Y_i).
+\]
+In particular $\sum_i R(g_i)=2(M_2-U_2)$ since
+$\operatorname{div}(x_iY_i)=3x_i^2-|x|^2/2$.
+
+Let $v_i$ be the Dirichlet solution perpendicular to $u$ of
+$(-\Delta-1)v_i=2x_i u$, which exists by $\int_O x_i u^2=0$.
+The difference $g_i-v_i$ solves Helmholtz and is therefore orthogonal
+to $v_i$ under $R$. By \eqref{eq:stable} we have $R(v_i)\le R(g_i)$.
+Expansion in the Dirichlet basis yields
+\begin{equation}\label{cf:cubic}
+ \begin{aligned}
+ 16\sum_{l\ne j}\frac{c_{li}^2}{(\lambda_l-1)^3}
+     &=4\sum_{l\ne j}\frac{|\langle\phi_l,x_i u\rangle|^2}{\lambda_l-1}
+       =R(v_i)\le R(g_i),\\
+ 16\sum_{l\ne j}\frac{C_l}{(\lambda_l-1)^3}
+     &\le 2(M_2-U_2)\le 2+U_2 .
+ \end{aligned}
+\end{equation}
+
+\subsection{Incompatible bounds}
+
+Put $s_l=p/(\lambda_l-1)$ for $l\ne j$ and
+$Z=\sum_{l>j} C_l s_l^3$. For $l<j$ we have $-1\le s_l<0$.
+By \eqref{cf:moments} and H\"older's inequality,
+\[
+              p^2 U_2=4\sum_{l\ne j} C_l s_l^2
+                              \le 4(1+Z^{2/3}).
+\]
+Multiply the summed inequality in \eqref{cf:cubic} by $p^3$ to obtain
+\begin{equation}\label{cf:upper}
+           16(Z-1)\le 2p^3+4p(1+Z^{2/3}).
+\end{equation}
+On the other hand, the first direction in \eqref{cf:moments} gives
+\[
+ \sum_{l>j} c_{l1}^2 s_l\ge p/4+A,\qquad
+ \sum_{l>j} c_{l1}^2\le 1/2-A ,
+\]
+since $s_{j-1}=-1$. In particular $A<1/2$. Applying H\"older's
+inequality to this positive part gives
+\[
+ Z\ge \sum_{l>j} c_{l1}^2 s_l^3
+     \ge\frac{(p/4+A)^3}{(1/2-A)^2}
+     >\frac{A_*^3}{(1/2-A_*)^2}=4 .
+\]
+This contradicts \eqref{cf:upper}, whose right side is at most
+$6+4Z$ for $0<p<1$ and $Z\ge1$. This proves the planar exclusion.
+
+\begin{proof}[Conclusion of Theorem~\ref{thm:main}]
+If $\lambda_{j-1}<\lambda_j$, Section~\ref{sec:variation} gives simplicity and \eqref{eq:stable} at the normalized energy. Section~\ref{sec:spectral} rules this out for $d\ge3$, and Section~\ref{cf:section} gives the contradiction for $d=2$.
+\end{proof}
+
+\section{Convex candidates among stacks}\label{sec:rough}
+Assume the hypotheses of Theorem~\ref{thm:stack} and a gap below rank $j$. We explain why \eqref{eq:stress} already forces an analytic boundary. Only one normalized real $u\in E$ will be needed for regularity.
+
+\subsection{Linear growth and tangent cones}
+Extend $u$ by zero. It is bounded by Dirichlet heat domination, and for every supporting plane with inward distance $s$ it satisfies $|u|\le C s$ inside $O$, with uniform $C$. Indeed compare both signs with $C(s-s^2/2)$ up to $s=1$, continued constantly at $C/2$ thereafter. For $C>2\|u\|_\infty$ the positive excess is a Dirichlet test supported in the strip in the sense of vanishing beyond it, and the barrier has negative Laplacian $C$ there. At a nearest boundary point to an interior point the supporting plane is tangent to the interior distance ball. Thus $|u|$ is bounded by a constant times distance to the boundary. Interior gradient estimates on balls of half that distance give a uniform gradient bound. Convexity then gives a Lipschitz zero extension.
+
+At $p\in\partial O$ and radii $r\downarrow0$ put $O_r=(O-p)/r$ and $u_r(X)=u(p+rX)/r$. The domains increase to the open convex tangent cone $C_p$. Along a subsequence the functions converge locally uniformly and weakly in $H^1_{\rm loc}$ to a Lipschitz function $v$ harmonic in $C_p$ and zero outside. Convergence is strong in $H^1_{\rm loc}$. In fact for smooth compact cutoffs $\eta$,
+\[
+            \int|\nabla(\eta u_r)|^2
+                        =\int (|\nabla\eta|^2+r^2\eta^2)u_r^2 .
+\]
+The limiting identity holds with $r=0$ by harmonicity and zero trace (truncate the two signs of $v$ away from zero to approximate compactly supported tests). This proves convergence of the norms. Testing \eqref{eq:stress} at scale $r$ and dividing by $r^{d-1}$ gives
+\begin{equation}\label{eq:cone}
+ \int_{C_p}\big[(|\nabla v|^2+c)\operatorname{div} Y
+                         -2\nabla v\cdot DY\,\nabla v\big]=0
+\end{equation}
+for all smooth compactly supported $Y$. In particular $v\ne0$, since otherwise the indicator of a proper open cone with interior and contained in a half-space would have zero distributional gradient.
+
+Write $s$ also for a linear inward depth on the cone. If the cone is strictly smaller than $\{s>0\}$, a fixed open patch of the unit upper hemisphere misses its closure by convexity. Let $B=\sup_{s>0}|v|/s$, finite and positive. On the upper half of each ball of radius $R$ about zero, compare both signs of $v$ with the harmonic extension of $Bs$ on the hemisphere reduced to zero on a smaller missing patch, keeping zero on the disk. More precisely use data $Bs(1-\chi(X/R))$ with a smooth nonzero bump $0\le\chi\le1$ supported on the missing patch. The comparison holds by the maximum principle on the intersection with the cone. On the upper half ball of radius $R/2$ this extension is at most $(1-\delta)Bs$ for some $\delta>0$ independent of $R$. Indeed the harmonic extension of the removed data, divided by $Bs$, has a positive minimum there by scaling, odd reflection, the strict maximum principle and the boundary point lemma on the disk. Letting $R\to\infty$ contradicts the definition of $B$.
+
+Thus every tangent cone is a half-space, giving a unique normal at every point. The boundary is $C^1$ since supporting normals are continuous by compactness and in local convex graph coordinates uniqueness gives differentiability. Odd reflection makes $v$ entire harmonic with at most linear growth, so $v=\alpha s_+$ before reflection. Substitution into \eqref{eq:cone} gives $\alpha^2=c$ by using a field with nonzero flux through the plane.
+
+\subsection{Continuity of the gradient}
+The same compactness and energy argument holds at moving centers $p_i\to p$ with $r_i\downarrow0$. Indeed the $C^1$ graph gives convergence to the half-space off its plane, including eventual inclusion of each compact subset of its interior. Thus all such limits have slope of absolute value $\sqrt c$. In particular $u(p-rN(p))/r$ has absolute value tending uniformly to $\sqrt c$ as $r\downarrow0$. By continuity on the connected product of the boundary with a small open radius interval its sign is constant. Choose the sign of $u$ to make it positive. Interior estimates at the point of unit inward distance in the rescaling now give $\nabla u\to-\sqrt c\,N(p)$ along every approach to $p$ from inside, using a nearest point and its distance as center and scale. Integrating on chords gives $C^1$ regularity up to the boundary.
+
+\subsection{Analyticity}
+We supply the regularity step starting from $C^1$ (whereas Kinderlehrer and Nirenberg \cite[Theorem 2, p.~377, condition (II)]{KN} assume $C^2$ initial regularity) and use a partial hodograph as in \cite[\S3, p.~383]{KN}. Divide the mode by $\sqrt c$ and at a chosen boundary point use tangential coordinates $y$ and a last spatial coordinate pointing inward, with origin at the point. Replace the last coordinate by the normalized mode $s$ and write the inverse last coordinate as $h(y,s)$. This is a local $C^1$ change up to $s=0$, with $h_s>0$. Put $U=h-s$, so $U(0)=0$ and $DU(0)=0$. The transformed integrand for the squared gradient of the normalized mode minus its square plus one, including the Jacobian, is
+\[
+              L(s,P)=\frac{1+|P_y|^2}{1+P_s}+(1+P_s)(1-s^2),
+                         \qquad P=DU.
+\]
+With $A=L_P/2$, the equation is
+\[
+                    \int A(s,DU)\cdot D\phi=0
+\]
+for tests compact up to the flat bottom. Indeed varying the inverse graph in the interior varies the mode there, where it solves Helmholtz. The bottom flux vanishes since $h_s^2=1+|\nabla_y h|^2$ there. Integrate above $s=\delta$ and pass to zero by continuity. We have $A_P(0,0)=I$.
+
+Here are details of the initial H\"older estimate. Work on a patch with $|A_P-I|\le\epsilon$ on a small ball of relevant gradients, shrinking the patch to make $|DU|$ much smaller than its radius. At each bottom center $X_0$ put
+\[
+ E(r)=\min_{p}\frac{1}{|B_r^+(X_0)|}\int_{B_r^+(X_0)} |DU-p|^2,
+\]
+where $p$ lies in that closed gradient ball and the last component of $A(0,p)$ is zero. Zero is admissible, so a minimizer has magnitude at most twice the supremum of $|DU|$. Replace $b=U-p\cdot(X-X_0)$ harmonically by $h_0$ with the same curved data and zero Neumann condition at the bottom, by even reflection. Test the equation with $b-h_0$ and subtract the constant flux $A(0,p)$, whose integral against the test gradient vanishes. The remaining flux differs from $Db$ by at most $\epsilon|Db|+Cr$. Harmonic orthogonality gives
+\[
+           \frac{1}{|B_r^+|}\int_{B_r^+}|Db-Dh_0|^2\le C\epsilon^2 E(r)+Cr^2 .
+\]
+By harmonic estimates $q=Dh_0(X_0)$ is tangential with $|q|\le C\sqrt{E(r)}$, and $|Dh_0-q|\le C\theta\sqrt{E(r)}$ in $B_{\theta r}^+$ for $\theta<1/4$. Adjust the last entry of $p+q$ by at most $C\epsilon |q|$ to restore the flux constraint, using closeness of $A_P$ to identity. All these gradients lie in the fixed ball by the initial shrinkage. Hence
+\[
+ E(\theta r)\le C(\theta^2+\theta^{-d}\epsilon^2)E(r)+C\theta^{-d}r^2 .
+\]
+The same estimate holds at interior centers with unrestricted $p$ and ordinary harmonic replacement, freezing also the $s$ variable. Choose $\theta$ and then $\epsilon$ so the first coefficient is below $\theta/2$. Iteration gives $E(r)\le Cr$ on a smaller patch. For interior centers close to the boundary start at half their distance to it using an enclosing boundary half ball of comparable radius. Larger balls there are covered directly by boundary estimates. The mean oscillation criterion gives $DU\in C^{0,1/2}$ locally up to the bottom.
+
+For $\alpha=1/4$ use the periodic strip $\Omega=(\R/8\mathbb Z)^{d-1}\times(0,4)$. For $F\in C^{0,\alpha}(\overline\Omega;\R^d)$ the solution $w$ with zero top trace of
+\[
+               \int_\Omega Dw\cdot D\phi=\int_\Omega F\cdot D\phi
+\]
+for tests of zero top trace defines a bounded linear map $\mathcal T$ into $C^{1,\alpha}$. Indeed coercivity gives the energy estimate. The same harmonic comparison as above uses $p_s=F_s(X_0)$ at the bottom, zero tangential entries of $p$ at the top with odd reflection, and arbitrary $p$ inside. Here $p_s,F_s$ denote components. Subtract the constant flux $p-F(X_0)$ and obtain an error bounded in mean square by $Cr^{2\alpha}\|F\|_{C^{0,\alpha}}^2$. No flux adjustment is needed. The iteration with $C\theta^2<\theta^{2\alpha}/2$ gives the assertion, starting from the energy bound at fixed radii and using the zero top trace.
+
+Rescale $U_\lambda(X)=U(\lambda X)/\lambda$ on a fixed bottom half ball of radius three. It tends to zero in $C^{1,\alpha}$. Extend to the strip by a fixed smooth cutoff supported in that half ball up to the bottom and equal to one through radius two. Call this extension $U_*$. For small $a\in\R^{d-1}$ set $\Psi_a(y,s)=(y+\chi(y,s)a,s)$ with a smooth cutoff supported at radius less than one and equal to one near zero. Using row gradients set
+\[
+ L_a(X,P)=\det(D\Psi_a)L(\lambda s,P(D\Psi_a)^{-1}),\qquad A_a=\tfrac12(L_a)_P .
+\]
+On the space of $C^{1,\alpha}$ functions with zero top trace use the map
+\[
+             (a,W)\longmapsto
+                  \mathcal T\big(A_a(X,DW)-A_0(X,DU_*)\big).
+\]
+It is real analytic near $(0,U_*)$ by the H\"older algebra property and the nonvanishing denominators. Its derivative in $W$ there tends in operator norm to the identity as $\lambda\downarrow0$, since $(A_0)_P(X,DU_*)$ tends to identity in $C^{0,\alpha}$ and $\mathcal T(DW)=W$. Fix small $\lambda$. The analytic implicit function theorem gives a unique nearby zero $W(a)$ depending analytically on $a$. The actual composition $U_*\circ\Psi_a$ is a zero. Indeed undoing the change of variables gives the original first variation at $U_*$ tested against $\phi\circ\Psi_a^{-1}-\phi$, supported where $U_*$ solves the rescaled equation. The composition is close in $C^{1,\alpha}$ by the stronger exponent $1/2$ and interpolation. Hence evaluation at zero gives $h(\lambda a,0)/\lambda$ analytic in $a$, proving analyticity of the boundary.
+
+\begin{proof}[Conclusion of Theorem~\ref{thm:stack}]
+A gap below would therefore give a smooth domain satisfying \eqref{eq:pressure} on every normalized eigenfunction in $E$ by Lemma~\ref{lem:weak}. As in Section~\ref{sec:variation} this implies simplicity. Proposition~\ref{prop:stability} now gives \eqref{eq:stable}. The same two contradictions as for Theorem~\ref{thm:main} apply.
+\end{proof}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{BG} D. Bucur and A. Giacomini, \emph{Minimization of the $k$-th eigenvalue of the Robin-Laplacian}, \href{https://cvgmt.sns.it/media/doc/paper/3351/BGksubmitted.pdf}{CVGMT manuscript}.
+\bibitem{CN} M. P. Cavalcante and I. Nunes, \emph{Stability of extremal domains for the first eigenvalue of the Laplacian operator}, \href{https://arxiv.org/abs/2406.13628}{arXiv:2406.13628}.
+\bibitem{CS} M. J. Colbrook and G. Stepaniants, \emph{Strictly convex counterexamples to the Schiffer and Berenstein conjectures in every dimension}, \href{https://arxiv.org/abs/2612.38035}{arXiv:2612.38035}.
+\bibitem{EI} A. El Soufi and S. Ilias, \emph{Domain deformations and eigenvalues of the Dirichlet Laplacian in a Riemannian manifold}, \href{https://arxiv.org/abs/0705.1263}{arXiv:0705.1263}.
+\bibitem{KN} D. Kinderlehrer and L. Nirenberg, \emph{Regularity in free boundary problems}, \href{https://www.numdam.org/item/ASNSP_1977_4_4_2_373_0/}{Ann. Scuola Norm. Sup. Pisa Cl. Sci. (4) 4 (1977), 373--391}.
+\end{thebibliography}
+\end{document}
