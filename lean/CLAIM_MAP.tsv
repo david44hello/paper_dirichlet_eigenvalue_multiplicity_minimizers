@@ -1,0 +1,64 @@
+paper_claim	paper_lines	lean_declaration	scope_class	scope_notes	comparator
+Theorem 1.1, smooth local minimizers	66-71	Multiplicity.Paper.smooth	PROVED-GIVEN	Conditional on SmoothTheory. Local minimality is assumed for all admissible smooth deformations. The proof tests smooth normal velocities.	yes
+Theorem 1.2, convex global minimizers among stacks	76-78	Multiplicity.Paper.stack	PROVED-GIVEN	The smooth inputs plus ScalarHornik, GeometryInputs and BoundaryTheory.	yes
+Section 2, zero-boundary approximation	131-152	Multiplicity.smoothZero	PROVED	Smooth functions zero on the frontier belong to the Dirichlet form domain.	no
+Section 2, both completed forms	102-104	Multiplicity.DirichletCore.actual_family	PROVED	Both integral pairings agree with the embedding of each finite Dirichlet family.	no
+Section 2, closedness of gradient	102-104	Multiplicity.smoothGradientClosure	PROVED	Identification for convergent smooth-core sequences with an interior smooth scalar limit.	no
+Section 2, weak representatives	90-104	Multiplicity.weakIdentification	PROVED	From density, closedness of the gradient and the completed eigenvalue equation.	no
+Section 2, scalar to vector approximation	105-106	Multiplicity.ridge_density_of_scalar_hornik	PROVED-GIVEN	Uses the scalar derivative version of Hornik's sine approximation theorem.	no
+Section 2, smooth frame	102-104	Multiplicity.extend_smooth	PROVED-GIVEN	From SmoothTheory with a specified normalized top mode.	no
+Section 2, normal stationarity	102-115	Multiplicity.normal_stationarity	PROVED-GIVEN	Smooth local problem, given smooth extension, classical data and transport.	no
+Section 2, local pressure	109-115	Multiplicity.local_pressure	PROVED-GIVEN	Theorem 1.1 uses smooth normal directions.	no
+Section 2, stress from pressure	109-115	Multiplicity.stress_of_pressure	PROVED-GIVEN	Theorem 1.1 recovers stationarity on all smooth fields.	no
+Lemma 2.1, stress and isotropy for both classes	90-106	Multiplicity.Paper.weak	PROVED-GIVEN	Uses RidgeDensity, WeakIdentification and SobolevSubstitution. The energy identity is proved by testing on smooth approximants.	no
+Section 2, smooth ambient variations of Lipschitz fields	102-105	Multiplicity.smooth_deformation	PROVED	For a smooth globally Lipschitz field.	no
+Section 2, admissibility of section translations	105	Multiplicity.candidate_ridge	PROVED	A ridge deformation is admissible in both cases. For a convex candidate the proof of stack_image checks each height in the ridge direction.	no
+Section 2, orthonormal weak frame	102-104	Multiplicity.weak_frame	PROVED-GIVEN	Constructed from the heat representatives under WeakIdentification.	no
+Section 2, weak first variation	102-104	Multiplicity.SpectralFrame.weak_matrix	PROVED-GIVEN	From the fixed Sobolev substitution on a smooth diffeomorphism and a spectral frame.	no
+Section 2, lower block at first order	102-104	Multiplicity.transport_of_pullback	PROVED-GIVEN	From the uniform finite-dimensional Taylor estimate and spectral bounds in Pullback.	no
+Section 2, stack pressure from the stress trace	109-115	Multiplicity.Surface.pressure_law	PROVED-GIVEN	Requires the boundary pairing after integration by parts.	no
+Section 2, simplicity	116-117	Multiplicity.Geometry.simple	PROVED-GIVEN	For the stated spectral realization, given pressure on all normalized smooth cutoff modes.	no
+Section 2, classical boundary identities	109-135	Multiplicity.Surface.classical_data	PROVED-GIVEN	From tangency, smooth Dirichlet data and the classical equation.	no
+Section 2, transport of a smooth trial family	131-152	Multiplicity.realize_pencil	PROVED-GIVEN	Time-dependent trial matrix from fixed-domain restriction and first-order scalar transport.	no
+Section 2, scalar transport	139-152	Multiplicity.reynolds	PROVED	Moving integrals of smooth densities under smooth affine deformations.	no
+Section 2, normal acceleration	139-152	Multiplicity.scalar_transport	PROVED-GIVEN	First-order scalar transport in divergence form and tangency.	no
+Section 2, trial coefficients	139-154	Multiplicity.shape_law	PROVED-GIVEN	Uses the preceding constructions for the smooth pencil and moving integrals.	no
+Section 2, local stability on smooth solutions	123-154	Multiplicity.Geometry.local_stable	PROVED-GIVEN	Theorem 1.1 only needs smooth tests, with no density of speeds.	no
+Proposition 2.2, stability on real Helmholtz solutions	123-161	Multiplicity.Paper.stability	PROVED-GIVEN	At energy one with an interior-smooth H¹ representative and a supplied L² trace. Uses Background, StackInputs, WeakIdentification and SmoothApproximation in both cases.	no
+Section 2, admissible normal graphs	131-135	Multiplicity.normal_motion	PROVED-GIVEN	From positive local charts and compact Tietze–Nakajima. Smooth mean-zero speeds are supported on the boundary only at strictly curved points unless local minimality holds.	no
+Section 2, positive chart	131-135	Multiplicity.positive_chart	PROVED-GIVEN	From the signed distance and its normal derivative properties.	no
+Section 2, boundary connectedness	155-159	Multiplicity.connected_boundary	PROVED	By the unit sphere homeomorphism of the convex body.	no
+Section 2, countable compact cover	155-159	Multiplicity.analytic_cover	PROVED-GIVEN	From the regular level cover of Mityagin and local implicit function charts.	no
+Section 2, Sobolev removability	155-159	Multiplicity.remove_thin	PROVED-GIVEN	Uses the disk criterion, nullity of a compact target covered by countably many compact null sets, and density away from a compact null set.	no
+Section 2, flat set cover	155-159	Multiplicity.flat_cover	PROVED-GIVEN	Boundary maximum, curvature charts and analytic zero cover.	no
+Section 2, approximation outside the flat set	155-161	Multiplicity.Geometry.dense_away	PROVED-GIVEN	Sobolev removability and continuity of the volume and trace pairings.	no
+Section 2, finite correction	131-161	Multiplicity.FormSpectrum.finite_loss	PROVED-GIVEN	Upper bound on the corrected energy using the finite lower-mode sum, compatibility, Fredholm solvability and nonnegative shifts at and above the cutoff.	no
+Section 2, stability for stack tests	123-161	Multiplicity.Geometry.stack_stable	PROVED-GIVEN	For analytic convex candidates, using the geometric and Sobolev inputs.	no
+Section 2, shell and volume cancellation	139-152	Multiplicity.ShapeCoefficients.second_robin	PROVED-GIVEN	For the corrected material test with mean-zero normal speed, given the coefficient formulas and classical data.	no
+Section 2, lower-space correction	152-154	Multiplicity.lower_block_min_second	PROVED	Given the lower-block estimate with a positive gap and a nonzero direction with nonnegative form at each nearby time, mixed entries of order two cost order four.	no
+Sections 3 and 4, geometric exclusion	163-415	Multiplicity.Geometry.geometric_exclusion	PROVED-GIVEN	Given the realized tests, smooth solvability, stationarity, stability and isotropy.	no
+Sections 3.3 and 4, adapted frame	249-304	Multiplicity.geometry_frame	PROVED-GIVEN	Alignment and centering for the stated realization on a bounded open set in dimension at least two.	no
+Section 3, derivative tests	167-274	Multiplicity.Geometry.derivative_tests	PROVED-GIVEN	For the smooth spectrum with classical data, Parseval and boundary pressure.	no
+Section 4, conformal tests	292-383	Multiplicity.Geometry.conformal_tests	PROVED-GIVEN	For the planar frame, with the classical equation, pressure and derivative tests.	no
+Sections 3 and 4, common spectral exclusion	163-415	Multiplicity.TestData.unstable	PROVED-GIVEN	In dimension at least two with the specified test identities and Fredholm solvability, 0 < p < 1, unique zero at j, preceding shift −p and no shifts in (−p,0).	no
+Section 3.1, dilation correction	167-204	Multiplicity.dilation_sum	PROVED	Polarization of a symmetric form with the three specified pairings.	no
+Section 3.2, signed correction	205-220	Multiplicity.resolvent_test	PROVED-GIVEN	For a form spectrum with solvability and stability, on data annihilating the resonant mode.	no
+Section 3.2, coordinate sum rule	222-227	Multiplicity.coordinate_rule	PROVED	Given the coefficient relation and a mixed moment summing to −½, including every mode at the pole.	no
+Sections 3.2 and 3.3, directional inequalities	229-274	Multiplicity.previous_loss	PROVED-GIVEN	From the derivative, dilation and form identities with p positive, a unique zero shift, no shifts in (−p,0), Fredholm solvability and stability.	no
+Section 3.2, dimensions at least three	237-245	Multiplicity.higher_impossible	PROVED	The scalar inequality is impossible for an admissible projection and gap.	no
+Section 3.3, exact remainder	261-279	Multiplicity.exact_remainder	PROVED	Evaluates the quadratic inequality at A/D after proving D positive for A positive.	no
+Section 3.3, planar threshold	275-290	Multiplicity.planar_threshold	PROVED	For 0 < p < 1 and A ≤ 1/2, the supporting-line inequalities give both the gap bound and the strict projection threshold.	no
+Section 4.1, second moment	324-339	Multiplicity.plane_variance	PROVED-GIVEN	Given centering and the coordinate product expansion.	no
+Section 4.1, radial estimate	340-347	Multiplicity.radial_bound	PROVED	From the scalar radial and energy data.	no
+Section 4.2, cubic estimate	349-383	Multiplicity.conformal_test	PROVED-GIVEN	Given centering, conformal forcing, form solvability and stability.	no
+Section 4.3, positive cubic tail	385-411	Multiplicity.moments_exclude	PROVED	From the stated moment sums, projection threshold and scaled stability inequality with 0 < p < 1, s(k) = −1, all s(l) ≥ −1 and 0 ≤ c(l) ≤ C(l). Uses a weaker upper estimate than the displayed bound.	no
+Section 5, analytic regularity	417-484	Multiplicity.stationary_analytic	PROVED-GIVEN	Alternate proof from weak identification, stationarity for all top modes, smooth theory and the four BoundaryTheory inputs. The original blow-up and hodograph route is omitted.	no
+Section 5, boundary vanishing	420-423	Multiplicity.zero_continuous	PROVED-GIVEN	Supporting-plane barrier with comparison on the two signs of the bounded solution.	no
+Section 5, convex pressure	417-448	Multiplicity.convex_pressure	PROVED-GIVEN	From the convex trace data and the stress equation.	no
+Section 5, local sign	417-448	Multiplicity.one_side	PROVED-GIVEN	Alternate proof using critical fractional rigidity, trace and weak comparison.	no
+Section 5, harmonic lift	417-484	Multiplicity.lift_equation	PROVED-GIVEN	The time integral cancels the volume source after using the second Green identity and local trace.	no
+Section 5, smoothness	417-484	Multiplicity.smooth_stationary	PROVED-GIVEN	Uses the zero-source weak free boundary theorem, convex trace theory and critical fractional rigidity.	no
+Section 5, analytic upgrade	447-484	Multiplicity.smooth_to_analytic	PROVED-GIVEN	Uses the smooth spectrum, pointwise pressure and the smooth case of Kinderlehrer and Nirenberg.	no
+Section 5.3, scale iteration at the boundary	449-468	Multiplicity.campanato_hodograph	PROVED-GIVEN	Scalar estimate for E nonnegative on (0,R] given the one-step inequality, coefficient and scale bounds. The PDE recurrence is assumed here and unused in either main theorem.	no
+Section 5.3, strip scale iteration	469-473	Multiplicity.campanato_strip	PROVED-GIVEN	Scalar estimate for E nonnegative on (0,R] given the one-step inequality, coefficient and scale bounds. The PDE recurrence is assumed here and unused in either main theorem.	no
+Section 2, fixed change of variables	102-104	Multiplicity.dirichletComposition	PROVED	For a smooth ambient diffeomorphism on a bounded nonempty open set, Composition.trial_map transports the core and dirichletComposition transports the interior-smooth members of its H¹ closure.	no

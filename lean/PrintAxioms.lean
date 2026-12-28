@@ -1,0 +1,69 @@
+-- Copyright (C) Dave Goel 2026--now. See LICENSE.
+-- version 1.10 - Include the fixed Sobolev composition proof in the mapped declaration audit.
+module
+
+import Multiplicity
+
+#print axioms Multiplicity.Paper.smooth
+#print axioms Multiplicity.Paper.stack
+#print axioms Multiplicity.smoothZero
+#print axioms Multiplicity.DirichletCore.actual_family
+#print axioms Multiplicity.smoothGradientClosure
+#print axioms Multiplicity.weakIdentification
+#print axioms Multiplicity.ridge_density_of_scalar_hornik
+#print axioms Multiplicity.extend_smooth
+#print axioms Multiplicity.normal_stationarity
+#print axioms Multiplicity.local_pressure
+#print axioms Multiplicity.stress_of_pressure
+#print axioms Multiplicity.Paper.weak
+#print axioms Multiplicity.smooth_deformation
+#print axioms Multiplicity.candidate_ridge
+#print axioms Multiplicity.weak_frame
+#print axioms Multiplicity.SpectralFrame.weak_matrix
+#print axioms Multiplicity.transport_of_pullback
+#print axioms Multiplicity.Surface.pressure_law
+#print axioms Multiplicity.Geometry.simple
+#print axioms Multiplicity.Surface.classical_data
+#print axioms Multiplicity.realize_pencil
+#print axioms Multiplicity.reynolds
+#print axioms Multiplicity.scalar_transport
+#print axioms Multiplicity.shape_law
+#print axioms Multiplicity.Geometry.local_stable
+#print axioms Multiplicity.Paper.stability
+#print axioms Multiplicity.normal_motion
+#print axioms Multiplicity.positive_chart
+#print axioms Multiplicity.connected_boundary
+#print axioms Multiplicity.analytic_cover
+#print axioms Multiplicity.remove_thin
+#print axioms Multiplicity.flat_cover
+#print axioms Multiplicity.Geometry.dense_away
+#print axioms Multiplicity.FormSpectrum.finite_loss
+#print axioms Multiplicity.Geometry.stack_stable
+#print axioms Multiplicity.ShapeCoefficients.second_robin
+#print axioms Multiplicity.lower_block_min_second
+#print axioms Multiplicity.Geometry.geometric_exclusion
+#print axioms Multiplicity.geometry_frame
+#print axioms Multiplicity.Geometry.derivative_tests
+#print axioms Multiplicity.Geometry.conformal_tests
+#print axioms Multiplicity.TestData.unstable
+#print axioms Multiplicity.dilation_sum
+#print axioms Multiplicity.resolvent_test
+#print axioms Multiplicity.coordinate_rule
+#print axioms Multiplicity.previous_loss
+#print axioms Multiplicity.higher_impossible
+#print axioms Multiplicity.exact_remainder
+#print axioms Multiplicity.planar_threshold
+#print axioms Multiplicity.plane_variance
+#print axioms Multiplicity.radial_bound
+#print axioms Multiplicity.conformal_test
+#print axioms Multiplicity.moments_exclude
+#print axioms Multiplicity.stationary_analytic
+#print axioms Multiplicity.zero_continuous
+#print axioms Multiplicity.convex_pressure
+#print axioms Multiplicity.one_side
+#print axioms Multiplicity.lift_equation
+#print axioms Multiplicity.smooth_stationary
+#print axioms Multiplicity.smooth_to_analytic
+#print axioms Multiplicity.campanato_hodograph
+#print axioms Multiplicity.campanato_strip
+#print axioms Multiplicity.dirichletComposition
